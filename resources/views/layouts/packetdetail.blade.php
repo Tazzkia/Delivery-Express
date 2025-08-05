@@ -99,7 +99,7 @@
     </div>
 
     <div>
-        <label class="font-medium">Width</label>
+        <label class="font-medium">Width<span class="text-red-500">*</span></label>
         <div class="flex items-center gap-2">
             <input type="number" name="width" step="0.01" class="w-full p-2 border rounded" value="{{ old('width', $packetDetail->width ?? '') }}">
             <span class="text-gray-700">cm</span>
