@@ -61,12 +61,14 @@
   ({{ $payment->packetDetail->pickup->recipient_address ?? '-' }})
 </td>
 <td class="border px-3 py-2">
-  <form >
-    <select class="w-full p-1 border rounded">
-      <option>Pilih Kurir</option>
-      <option >Kurir 1</option>
-      <option >Kurir 2</option>
-      <option >Kurir 3</option>
+  <form method="POST" action="{{ route('admin.updateCourier', $payment->id) }}">
+    @csrf
+    @method('PUT')
+    <select name="courier" onchange="this.form.submit()" class="w-full p-1 border rounded">
+      <option value="">Pilih Kurir</option>
+      <option value="Kurir 1" {{ $payment->packetDetail->courier == 'Kurir 1' ? 'selected' : '' }}>Kurir 1</option>
+      <option value="Kurir 2" {{ $payment->packetDetail->courier == 'Kurir 2' ? 'selected' : '' }}>Kurir 2</option>
+      <option value="Kurir 3" {{ $payment->packetDetail->courier == 'Kurir 3' ? 'selected' : '' }}>Kurir 3</option>
     </select>
   </form>
 </td>
