@@ -50,10 +50,12 @@ class Pickup extends Model
         return $this->shipping_status === 'Done';
     }
 
+    // app/Models/Pickup.php
     public function user()
     {
         return $this->belongsTo(User::class);
     }
+
 
 
     public function packetDetail()

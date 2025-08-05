@@ -61,18 +61,23 @@
   ({{ $payment->packetDetail->pickup->recipient_address ?? '-' }})
 </td>
 <td class="border px-3 py-2">
-  <form method="POST" action="{{ route('admin.updateCourier', $payment->id) }}">
+  <form action="{{ route('shipping.store') }}" method="POST">
     @csrf
-    @method('PUT')
-    <select name="courier" class="form-select">
-    @foreach($couriers as $courier)
-        <option value="{{ $courier->user->id }}">
-            {{ $courier->user->name }} ({{ $courier->user->email }})
-        </option>
-    @endforeach
-</select>
 
-  </form>
+    <!-- Dropdown Pilih Kurir -->
+    <label for="courier">Pilih Kurir:</label>
+    <select name="courier_id" id="courier" required>
+        @foreach($couriers as $courier)
+            <option value="{{ $courier->user_id }}">{{ $courier->user->name }} ({{ $courier->role }})</option>
+        @endforeach
+    </select>
+
+    <!-- Input lain sesuai kebutuhan -->
+    <input type="text" name="packet_detail" placeholder="Detail Paket" required>
+
+    <button type="submit">Kirim</button>
+</form>
+
 </td>
       <td class="border px-3 py-2">{{ $payment->packetDetail->service_type ?? '-' }}</td>
       <td class="border px-3 py-2">{{ strtoupper($payment->status) }}</td>

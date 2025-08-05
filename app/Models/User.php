@@ -64,8 +64,10 @@ class User extends Authenticatable
     /**
      * Get all pickups for the user.
      */
+    // app/Models/User.php
     public function pickups()
     {
         return $this->hasMany(Pickup::class);
     }
+
 }
