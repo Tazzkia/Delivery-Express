@@ -60,7 +60,6 @@
   {{ $payment->packetDetail->pickup->recipient_name ?? '-' }}<br>
   ({{ $payment->packetDetail->pickup->recipient_address ?? '-' }})
 </td>
-
       <td class="border px-3 py-2">{{ $payment->packetDetail->service_type ?? '-' }}</td>
       <td class="border px-3 py-2">{{ strtoupper($payment->status) }}</td>
       <td class="border px-3 py-2">{{ strtoupper($payment->packetDetail->pickup->shipping_status ?? '-') }}</td>
