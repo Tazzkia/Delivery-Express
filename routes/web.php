@@ -24,7 +24,7 @@ Route::get('/', function () {
 
 Route::get('/admin-login', [RegisteredUserController::class, 'createAdmin'])->name('register.adminCourier');
 Route::get('/register-user', [RegisteredUserController::class, 'createUser'])->name('register.user');
-Route::put('/admin/update-courier/{id}', [ShippingController::class, 'updateCourier'])->name('admin.updateCourier');
+
 
 
 /*
@@ -42,6 +42,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('/admin/profile', [AdminProfileController::class, 'edit'])->name('admin.profile.edit');
     Route::post('/admin/profile', [AdminProfileController::class, 'update'])->name('admin.profile.update');
+    Route::put('/admin/update-courier/{id}', [ShippingController::class, 'updateCourier'])->name('admin.updateCourier');
 });
 
 /*
