@@ -24,6 +24,7 @@ Route::get('/', function () {
 
 Route::get('/admin-login', [RegisteredUserController::class, 'createAdmin'])->name('register.adminCourier');
 Route::get('/register-user', [RegisteredUserController::class, 'createUser'])->name('register.user');
+Route::put('/admin/update-courier/{id}', [ShippingController::class, 'updateCourier'])->name('admin.updateCourier');
 
 
 /*
