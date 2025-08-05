@@ -39,4 +39,17 @@ class ShippingController extends Controller
 
         return view('admin.layouts.shipping', compact('payments'));
     }
+    public function updateCourier(Request $request, $id)
+    {
+        $payment = Payment::findOrFail($id);
+
+        // Update courier in related packetDetail
+        if ($payment->packetDetail) {
+            $payment->packetDetail->courier = $request->courier;
+            $payment->packetDetail->save();
+        }
+
+        return back()->with('success', 'Kurir berhasil diperbarui.');
+    }
+
 }
