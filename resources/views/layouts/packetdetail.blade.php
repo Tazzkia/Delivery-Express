@@ -90,7 +90,7 @@
     </div>
 
     <div>
-        <label class="font-medium">Height</label>
+        <label class="font-medium">Height<span class="text-red-500">*</span></label></label>
         <div class="flex items-center gap-2">
             <input type="number" name="height" step="0.01" class="w-full p-2 border rounded" value="{{ old('height', $packetDetail->height ?? '') }}">
             <span class="text-gray-700">cm</span>
