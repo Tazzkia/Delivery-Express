@@ -114,7 +114,6 @@
                 <label class="font-medium">Type of Service<span class="text-red-500">*</span></label>
                 <select name="service_type" id="service_type" class="w-full p-2 border rounded" required>
                     <option value="REGULER" {{ old('service_type', $packetDetail->service_type ?? '') == 'REGULER' ? 'selected' : '' }}>REGULER</option>
-                    <option value="DOCUMENT" {{ old('service_type', $packetDetail->service_type ?? '') == 'DOCUMENT' ? 'selected' : '' }}>DOCUMENT</option>
                     <option value="NEXTDAY" {{ old('service_type', $packetDetail->service_type ?? '') == 'NEXTDAY' ? 'selected' : '' }}>NEXTDAY</option>
                     <option value="SAMEDAY" {{ old('service_type', $packetDetail->service_type ?? '') == 'SAMEDAY' ? 'selected' : '' }}>SAMEDAY</option>
                 </select>
