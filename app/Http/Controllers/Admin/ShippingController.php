@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Payment;
+use App\Models\UserProfile;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
@@ -11,6 +12,11 @@ class ShippingController extends Controller
     public function index(Request $request)
     {
         $search = $request->input('search');
+
+        // Ambil semua courier dari user_profiles yang role-nya 'courier'
+        $couriers = UserProfile::with('user')
+            ->where('role', 'courier')
+            ->get();
 
         $query = Payment::with([
             'packetDetail.pickup.user.profile',
@@ -37,13 +43,18 @@ class ShippingController extends Controller
 
         $payments = $query->get();
 
-        return view('admin.layouts.shipping', compact('payments'));
+        return view('admin.layouts.shipping', compact('payments', 'couriers'));
     }
+
     public function updateCourier(Request $request, $id)
     {
+        $request->validate([
+            'courier' => 'required|exists:users,id'
+        ]);
+
         $payment = Payment::findOrFail($id);
 
-        // Update courier in related packetDetail
+        // Update courier ID pada packetDetail
         if ($payment->packetDetail) {
             $payment->packetDetail->courier = $request->courier;
             $payment->packetDetail->save();
@@ -51,5 +62,4 @@ class ShippingController extends Controller
 
         return back()->with('success', 'Kurir berhasil diperbarui.');
     }
-
 }
