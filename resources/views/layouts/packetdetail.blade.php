@@ -79,31 +79,42 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-4 gap-3">
-                <div>
-                    <label class="font-medium">Weight<span class="text-red-500">*</span></label>
-                    <input type="number" name="weight" step="0.01" class="w-full p-2 border rounded" value="{{ old('weight', $packetDetail->weight ?? '') }}" required>
-                    <div class="text-gray-600 mt-1">Weight Fee: <span id="weight_fee">Rp 0</span></div>
+            <div class="grid grid-cols-2 gap-3">
+    <div>
+        <label class="font-medium">Weight<span class="text-red-500">*</span></label>
+        <div class="flex items-center gap-2">
+            <input type="number" name="weight" step="0.01" class="w-full p-2 border rounded" value="{{ old('weight', $packetDetail->weight ?? '') }}" required>
+            <span class="text-gray-700">kg</span>
+        </div>
+        <div class="text-gray-600 mt-1">Weight Fee: <span id="weight_fee">Rp 0</span></div>
+    </div>
 
-                </div>
+    <div>
+        <label class="font-medium">Height</label>
+        <div class="flex items-center gap-2">
+            <input type="number" name="height" step="0.01" class="w-full p-2 border rounded" value="{{ old('height', $packetDetail->height ?? '') }}">
+            <span class="text-gray-700">cm</span>
+        </div>
+        <div class="text-gray-600 mt-1">Dimension Fee: <span id="dimension_fee">Rp 0</span></div>
+    </div>
 
-                <div>
-                    <label class="font-medium">Height</label>
-                    <input type="number" name="height" step="0.01" class="w-full p-2 border rounded" value="{{ old('height', $packetDetail->height ?? '') }}">
-                    <div class="text-gray-600 mt-1">Dimension Fee: <span id="dimension_fee">Rp 0</span></div>
-                </div>
+    <div>
+        <label class="font-medium">Width</label>
+        <div class="flex items-center gap-2">
+            <input type="number" name="width" step="0.01" class="w-full p-2 border rounded" value="{{ old('width', $packetDetail->width ?? '') }}">
+            <span class="text-gray-700">cm</span>
+        </div>
+    </div>
 
-                <div>
-                    <label class="font-medium">Width</label>
-                    <input type="number" name="width" step="0.01" class="w-full p-2 border rounded" value="{{ old('width', $packetDetail->width ?? '') }}">
+    <div>
+        <label class="font-medium">Length</label>
+        <div class="flex items-center gap-2">
+            <input type="number" name="length" step="0.01" class="w-full p-2 border rounded" value="{{ old('length', $packetDetail->length ?? '') }}">
+            <span class="text-gray-700">cm</span>
+        </div>
+    </div>
+</div>
 
-                </div>
-
-                <div>
-                    <label class="font-medium">Length</label>
-                    <input type="number" name="length" step="0.01" class="w-full p-2 border rounded" value="{{ old('length', $packetDetail->length ?? '') }}">
-                </div>
-            </div>
 
             <div>
                 <label class="font-medium">Package Amount<span class="text-red-500">*</span></label>
