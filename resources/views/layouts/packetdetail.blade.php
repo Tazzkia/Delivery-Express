@@ -107,7 +107,7 @@
     </div>
 
     <div>
-        <label class="font-medium">Length</label>
+        <label class="font-medium">Length<span class="text-red-500">*</span></label>
         <div class="flex items-center gap-2">
             <input type="number" name="length" step="0.01" class="w-full p-2 border rounded" value="{{ old('length', $packetDetail->length ?? '') }}">
             <span class="text-gray-700">cm</span>
