@@ -39,6 +39,7 @@
           <th class="border px-3 py-2">Order Number</th>
           <th class="border px-3 py-2">Sender's Name and Address</th>
           <th class="border px-3 py-2">Recipient's Name and Address</th>
+          <th class="border px-3 py-2">Kurir</th>
           <th class="border px-3 py-2">Service</th>
           <th class="border px-3 py-2">Payment Status</th>
           <th class="border px-3 py-2">Shipping Status</th>
