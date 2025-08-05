@@ -60,6 +60,18 @@
   {{ $payment->packetDetail->pickup->recipient_name ?? '-' }}<br>
   ({{ $payment->packetDetail->pickup->recipient_address ?? '-' }})
 </td>
+<td class="border px-3 py-2">
+  <form >
+
+    <select class="w-full p-1 border rounded">
+      <option>Pilih Kurir</option>
+      <option >Kurir 1</option>
+      <option >Kurir 2</option>
+      <option >Kurir 3</option>
+    </select>
+  </form>
+</td>
+
       <td class="border px-3 py-2">{{ $payment->packetDetail->service_type ?? '-' }}</td>
       <td class="border px-3 py-2">{{ strtoupper($payment->status) }}</td>
       <td class="border px-3 py-2">{{ strtoupper($payment->packetDetail->pickup->shipping_status ?? '-') }}</td>
