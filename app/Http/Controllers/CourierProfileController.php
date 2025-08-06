@@ -36,7 +36,7 @@ class CourierProfileController extends Controller
         ]);
         $profile->save();
 
-        return redirect()->route('admin.store-courier')->with('success', 'Courier registered successfully.');
+        return redirect()->route('admin.store-courier')->with('success');
     }
 
 
