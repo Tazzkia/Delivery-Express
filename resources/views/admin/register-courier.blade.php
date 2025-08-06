@@ -28,25 +28,33 @@
         + Tambah Kurir
       </button>
 
-      {{-- Modal Tambah Kurir --}}
-      <div
-        x-show="openModal"
-        x-transition
-        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
-        x-cloak
-      >
-        <div class="bg-white p-6 rounded shadow-lg w-full max-w-lg relative">
-          {{-- Tombol Close --}}
-          <button
-            @click="openModal = false"
-            class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-xl">
-            &times;
-          </button>
+      <!-- Modal Tambah Kurir -->
+<div
+  x-show="openModal"
+  x-transition
+  x-cloak
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+>
+  <!-- Modal Box -->
+  <div class="relative w-full max-w-lg bg-white rounded-lg shadow-lg p-6">
 
-          {{-- Include Form --}}
-          @include('admin.layouts.register')
-        </div>
-      </div>
+    <!-- Tombol Close -->
+    <button
+      @click="openModal = false"
+      class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl"
+      aria-label="Close"
+    >
+      &times;
+    </button>
+
+    <!-- Form Tambah Kurir -->
+    <div class="mt-2">
+      @include('admin.layouts.register')
+    </div>
+
+  </div>
+</div>
+
 
       {{-- Tabel Kurir --}}
       <table class="min-w-full bg-white rounded shadow mt-4">
