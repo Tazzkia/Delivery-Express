@@ -1,6 +1,5 @@
-@extends('layouts.app')
 
-@section('content')
+
 <div class="container py-4">
     <h2>Edit Kurir</h2>
 
@@ -27,4 +26,4 @@
         <a href="{{ route('admin.register-courier') }}" class="btn btn-secondary">Kembali</a>
     </form>
 </div>
-@endsection
+
