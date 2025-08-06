@@ -169,24 +169,25 @@
     <td class="py-2 px-4">{{ $courier->name }}</td>
     <td class="py-2 px-4">{{ $courier->email }}</td>
     <td class="py-2 px-4">{{ $courier->phone ?? '-' }}</td>
-    <td class="py-2 px-4 space-x-2 flex">
-      {{-- Tombol Edit --}}
-      <a href="{{ route('admin.edit-courier', $courier->id) }}"
-         class="text-blue-600 hover:underline text-sm">
-         Edit
-      </a>
+    <td>
+    <a href="{{ route('admin.courier.edit', $courier->id) }}"
+       class="inline-block px-3 py-1 bg-yellow-400 text-white rounded hover:bg-yellow-500 text-sm">
+        Edit
+    </a>
 
-      {{-- Tombol Delete --}}
-      <form method="POST" action="{{ route('admin.delete-courier', $courier->id) }}"
-            onsubmit="return confirm('Yakin ingin menghapus kurir ini?')">
+    <form action="{{ route('admin.courier.delete', $courier->id) }}"
+          method="POST"
+          onsubmit="return confirm('Yakin ingin menghapus kurir ini?')"
+          style="display: inline-block;">
         @csrf
         @method('DELETE')
         <button type="submit"
-                class="text-red-600 hover:underline text-sm">
-          Delete
+                class="inline-block px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-sm">
+            Delete
         </button>
-      </form>
-    </td>
+    </form>
+</td>
+
   </tr>
 @empty
             <tr>
