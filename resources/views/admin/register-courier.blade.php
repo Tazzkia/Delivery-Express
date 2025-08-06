@@ -59,7 +59,7 @@
     <input type="hidden" name="role" value="courier">
 
     {{-- Form Container --}}
-    <div class="bg-gray-300 p-8 rounded-lg w-[600px] mx-auto flex flex-col items-center">
+    <div class="bg-gray-300 p-8 rounded-lg w-auto mx-auto flex flex-col items-center">
       <h2 class="text-2xl font-semibold text-center mb-4">COURIER REGISTER</h2>
       <hr class="mb-4 w-full bg-black h-[2px]">
 
