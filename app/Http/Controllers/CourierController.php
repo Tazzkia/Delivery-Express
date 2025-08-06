@@ -38,6 +38,11 @@ class CourierController extends Controller
 
         return view('admin.register-courier', compact('couriers'));
     }
+    public function editCourier($id)
+    {
+        $courier = User::whereHas('profile', fn($q) => $q->where('role', 'courier'))->findOrFail($id);
+        return view('admin.edit-courier', compact('courier'));
+    }
 
 
 }
