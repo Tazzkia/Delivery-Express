@@ -67,7 +67,7 @@ class CourierController extends Controller
             'phone' => $request->phone,
         ]);
 
-        return redirect()->route('admin.register-courier')->with('success', 'Kurir berhasil diperbarui.');
+        return redirect()->route('admin.register-courier')->with('success');
     }
 
 }
