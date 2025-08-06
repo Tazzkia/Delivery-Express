@@ -39,4 +39,5 @@ class CourierController extends Controller
         return view('admin.register-courier', compact('couriers'));
     }
 
+
 }
