@@ -4,19 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Models\Pickup;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class CourierController extends Controller
 {
+    // Untuk halaman kurir (pickup terakhir)
     public function index()
     {
-        // Ambil pickup terbaru beserta relasi yang dibutuhkan
         $pickup = Pickup::with([
-            'user.profile',               // pengirim
-            'packetDetail.payment'        // detail pembayaran
+            'user.profile',
+            'packetDetail.payment'
         ])->latest()->first();
 
-        // Jika pickup tidak ditemukan
         if (!$pickup || !$pickup->user) {
             return view('courier.layouts.courier', [
                 'pickup' => null,
@@ -28,4 +28,15 @@ class CourierController extends Controller
 
         return view('courier.layouts.courier', compact('pickup', 'sender'));
     }
+
+    // Untuk halaman admin melihat daftar kurir
+    public function registeredCouriers()
+    {
+        $couriers = User::whereHas('profile', function ($query) {
+            $query->where('role', 'courier');
+        })->with('profile')->get();
+
+        return view('admin.register-courier', compact('couriers'));
+    }
+
 }

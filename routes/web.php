@@ -34,9 +34,7 @@ Route::get('/register-user', [RegisteredUserController::class, 'createUser'])->n
 */
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin', fn() => view('admin.main'))->name('admin.dashboard');
-    Route::get('/admin/register-courier', function () {
-        return view('admin.register-courier');
-    })->name('admin.register-courier');
+    Route::get('/admin/register-courier', [CourierController::class, 'registeredCouriers'])->name('admin.register-courier');
     Route::post('/admin/register-courier', [CourierProfileController::class, 'store'])->name('admin.store-courier');
     Route::get('/admin/shipping', [ShippingController::class, 'index'])->name('admin.shipping');
 
