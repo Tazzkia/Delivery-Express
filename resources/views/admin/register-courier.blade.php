@@ -164,13 +164,31 @@
 
         <tbody>
           @forelse ($couriers as $index => $courier)
-            <tr class="border-t">
-              <td class="py-2 px-4">{{ $index + 1 }}</td>
-              <td class="py-2 px-4">{{ $courier->name }}</td>
-              <td class="py-2 px-4">{{ $courier->email }}</td>
-              <td class="py-2 px-4">{{ $courier->phone ?? '-' }}</td>
-            </tr>
-          @empty
+  <tr class="border-t">
+    <td class="py-2 px-4">{{ $index + 1 }}</td>
+    <td class="py-2 px-4">{{ $courier->name }}</td>
+    <td class="py-2 px-4">{{ $courier->email }}</td>
+    <td class="py-2 px-4">{{ $courier->phone ?? '-' }}</td>
+    <td class="py-2 px-4 space-x-2 flex">
+      {{-- Tombol Edit --}}
+      <a href="{{ route('admin.edit-courier', $courier->id) }}"
+         class="text-blue-600 hover:underline text-sm">
+         Edit
+      </a>
+
+      {{-- Tombol Delete --}}
+      <form method="POST" action="{{ route('admin.delete-courier', $courier->id) }}"
+            onsubmit="return confirm('Yakin ingin menghapus kurir ini?')">
+        @csrf
+        @method('DELETE')
+        <button type="submit"
+                class="text-red-600 hover:underline text-sm">
+          Delete
+        </button>
+      </form>
+    </td>
+  </tr>
+@empty
             <tr>
               <td colspan="4" class="py-4 px-4 text-center text-gray-500">
                 Tidak ada kurir terdaftar.
