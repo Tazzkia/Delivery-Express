@@ -30,6 +30,12 @@
 
 
   <!-- Table -->
+  @if(session('success'))
+    <div class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
+        {{ session('success') }}
+    </div>
+@endif
+
   <div class="bg-gray-300 p-4 rounded shadow overflow-x-auto">
     <table class="min-w-full text-sm border border-gray-400 bg-white">
       <thead class="bg-gray-100 text-left">
@@ -61,24 +67,22 @@
   ({{ $payment->packetDetail->pickup->recipient_address ?? '-' }})
 </td>
 <td class="border px-3 py-2">
-  <form action="{{ route('shipping.store') }}" method="POST">
-    @csrf
-
-    <!-- Dropdown Pilih Kurir -->
-    <label for="courier">Pilih Kurir:</label>
-    <select name="courier_id" id="courier" required>
-        @foreach($couriers as $courier)
-            <option value="{{ $courier->user_id }}">{{ $courier->user->name }} ({{ $courier->role }})</option>
-        @endforeach
-    </select>
-
-    <!-- Input lain sesuai kebutuhan -->
-    <input type="text" name="packet_detail" placeholder="Detail Paket" required>
-
-    <button type="submit">Kirim</button>
+  <form method="POST" action="{{ route('admin.updateCourier', $payment->id) }}">
+  @csrf
+  @method('PUT') <!-- Ini wajib agar route PUT bisa dipanggil -->
+  <select name="courier" class="form-select">
+      @foreach ($couriers as $courier)
+          <option value="{{ $courier->user->id }}"
+              @if ($payment->packetDetail->pickup->user_id === $courier->user->id) selected @endif>
+              {{ $courier->user->name }}
+          </option>
+      @endforeach
+  </select>
+  <button type="submit" class="btn btn-primary">Update Kurir</button>
 </form>
 
 </td>
+
       <td class="border px-3 py-2">{{ $payment->packetDetail->service_type ?? '-' }}</td>
       <td class="border px-3 py-2">{{ strtoupper($payment->status) }}</td>
       <td class="border px-3 py-2">{{ strtoupper($payment->packetDetail->pickup->shipping_status ?? '-') }}</td>
