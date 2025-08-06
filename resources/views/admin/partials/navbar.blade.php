@@ -26,7 +26,7 @@
 
     <a href="/admin/register-courier">
       <button class="{{ Request::is('admin/register-courier') ? 'bg-white font-bold' : 'bg-gray-100' }} px-4 py-2 shadow rounded-lg">
-        REGISTER COURIER
+        COURIER
       </button>
     </a>
   @endif
