@@ -153,13 +153,15 @@
       {{-- Tabel Kurir --}}
       <table class="min-w-full bg-white rounded shadow mt-4">
         <thead>
-          <tr class="bg-gray-100 text-left">
-            <th class="py-2 px-4">#</th>
-            <th class="py-2 px-4">Nama Kurir</th>
-            <th class="py-2 px-4">Email</th>
-            <th class="py-2 px-4">Telepon</th>
-          </tr>
-        </thead>
+  <tr class="bg-gray-100 text-left">
+    <th class="py-2 px-4">#</th>
+    <th class="py-2 px-4">Nama Kurir</th>
+    <th class="py-2 px-4">Email</th>
+    <th class="py-2 px-4">Telepon</th>
+    <th class="py-2 px-4">Aksi</th> {{-- Tambahan --}}
+  </tr>
+</thead>
+
         <tbody>
           @forelse ($couriers as $index => $courier)
             <tr class="border-t">
