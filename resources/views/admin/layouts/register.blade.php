@@ -1,4 +1,4 @@
-<div class="min-h-screen flex justify-start items-start">
+<div class=" flex justify-start items-start">
     @if(session('success'))
         <div class="mb-4 text-green-600 font-semibold">{{ session('success') }}</div>
     @endif
@@ -7,7 +7,7 @@
     @endif
     <form method="POST" action="{{ route('admin.store-courier') }}">
         @csrf
-        <div class="bg-gray-300 p-8 rounded-lg w-[600px] flex flex-col items-center">
+        <div class="bg-gray-300 p-8 rounded-lg w-auto flex flex-col items-center">
             <input type="hidden" name="role" value="courier">
             <h2 class="text-center text-2xl font-semibold mb-2">COURIER REGISTER</h2>
             <hr class="mb-4 w-full bg-black h-[2px]">
