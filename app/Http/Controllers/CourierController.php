@@ -51,5 +51,23 @@ class CourierController extends Controller
         return redirect()->route('admin.register-courier')->with('success', 'Kurir berhasil dihapus.');
     }
 
+    public function updateCourier(Request $request, $id)
+    {
+        $courier = User::findOrFail($id);
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,' . $id,
+            'phone' => 'required|numeric',
+        ]);
+
+        $courier->update([
+            'name' => $request->name,
+            'email' => $request->email,
+            'phone' => $request->phone,
+        ]);
+
+        return redirect()->route('admin.register-courier')->with('success', 'Kurir berhasil diperbarui.');
+    }
 
 }
