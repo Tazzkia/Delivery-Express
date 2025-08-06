@@ -13,7 +13,7 @@
     @include('admin.partials.sidebar')
 
     {{-- Content --}}
-    <div class="flex-1 p-6" x-data="{ openModal: false }">
+    <div class="flex-1 p-6" x-data="{ openModal: false, openEditModal: null }">
 
       {{-- Navbar --}}
       @include('admin.partials.navbar')
