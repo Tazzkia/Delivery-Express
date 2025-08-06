@@ -1,6 +1,13 @@
-
-
-<div class="container py-4">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel</title>
+  @vite('resources/css/app.css')
+  <script src="//unpkg.com/alpinejs" defer></script>
+</head>
+<body>
+  <div class="container py-4">
     <h2>Edit Kurir</h2>
 
     <form method="POST" action="{{ route('admin.updateCourier', $courier->id) }}">
@@ -26,4 +33,9 @@
         <a href="{{ route('admin.register-courier') }}" class="btn btn-secondary">Kembali</a>
     </form>
 </div>
+</body>
+</html>
+
+
+
 

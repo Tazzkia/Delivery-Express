@@ -13,7 +13,7 @@
     @include('admin.partials.sidebar')
 
     {{-- Content --}}
-    <div class="flex-1 p-6" x-data="{ openModal: false, openEditModal: null }">
+    <div class="flex-1 p-6" x-data="{ openModal: false }">
 
       {{-- Navbar --}}
       @include('admin.partials.navbar')
@@ -170,12 +170,10 @@
     <td class="py-2 px-4">{{ $courier->email }}</td>
     <td class="py-2 px-4">{{ $courier->phone ?? '-' }}</td>
     <td>
-    <a href="#"
-   @click.prevent="openEditModal = {{ $courier->id }}"
-   class="inline-block px-3 py-1 bg-yellow-400 text-white rounded hover:bg-yellow-500 text-sm">
-    Edit
-</a>
-
+    <a href="{{ route('admin.courier.edit', $courier->id) }}"
+       class="inline-block px-3 py-1 bg-yellow-400 text-white rounded hover:bg-yellow-500 text-sm">
+        Edit
+    </a>
 
     <form action="{{ route('admin.courier.delete', $courier->id) }}"
           method="POST"
