@@ -9,10 +9,11 @@
 <body>
 <div class="flex min-h-screen bg-gray-200 font-sans"
      x-data="{
-         openModal: false,
+         openModal: {{ $errors->any() ? 'true' : 'false' }},
          editModalOpen: false,
          selectedCourier: null
-     }">
+     }"
+     @keydown.escape.window="openModal = false">
 
   {{-- Sidebar --}}
   @include('admin.partials.sidebar')
@@ -29,22 +30,31 @@
     {{-- Button Tambah Kurir --}}
     <a href="#"
        @click.prevent="openModal = true"
-       class="mb-4 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">
+       class="mb-4 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+       id="openRegisterModal">
        + Tambah Kurir
     </a>
 
     {{-- MODAL: Tambah Kurir --}}
-    <div x-show="openModal"
-         x-transition
-         x-cloak
-         class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+    <div
+      x-show="openModal"
+      x-transition
+      x-cloak
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+      id="registerModal"
+      @click.self="() => {}"
+    >
       <div class="relative w-full max-w-lg bg-white rounded-lg shadow-lg p-6">
-        <button @click="openModal = false"
-                class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl">
+        <button
+          @click="openModal = false"
+          id="closeModal"
+          class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl"
+        >
           &times;
         </button>
+
         {{-- Modal Register Content --}}
-        @include('admin.layouts.register') {{-- form yang kamu buat --}}
+        @include('admin.layouts.register')
       </div>
     </div>
 
@@ -151,5 +161,4 @@
   </div>
 </div>
 </body>
-
 </html>
