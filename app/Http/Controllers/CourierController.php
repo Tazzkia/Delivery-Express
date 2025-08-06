@@ -43,6 +43,13 @@ class CourierController extends Controller
         $courier = User::whereHas('profile', fn($q) => $q->where('role', 'courier'))->findOrFail($id);
         return view('admin.edit-courier', compact('courier'));
     }
+    public function deleteCourier($id)
+    {
+        $courier = User::whereHas('profile', fn($q) => $q->where('role', 'courier'))->findOrFail($id);
+        $courier->delete();
+
+        return redirect()->route('admin.register-courier')->with('success', 'Kurir berhasil dihapus.');
+    }
 
 
 }
