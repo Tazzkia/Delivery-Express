@@ -17,7 +17,7 @@
 
     <!-- Edit Profile Form -->
 
-        @include('admin.layouts.register')
+        {{-- @include('admin.layouts.register') --}}
 
   </div>
 </div>
