@@ -19,6 +19,7 @@
     ]) : 'null' }}
 }"
 
+
      @keydown.escape.window="openModal = false">
 
   {{-- Sidebar --}}

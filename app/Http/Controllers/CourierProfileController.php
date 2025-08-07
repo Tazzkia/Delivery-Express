@@ -13,31 +13,37 @@ class CourierProfileController extends Controller
 {
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'phone' => 'required',
-            'password' => 'required|string|min:6|confirmed',
-        ]);
+        try {
+            $request->validate([
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|unique:users,email',
+                'phone' => 'required',
+                'password' => 'required|string|min:6|confirmed',
+            ]);
 
-        // Simpan ke tabel users
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'phone' => $request->phone,
-            'password' => Hash::make($request->password),
-        ]);
+            $user = User::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'phone' => $request->phone,
+                'password' => Hash::make($request->password),
+            ]);
 
-        // Simpan ke tabel user_profiles
-        $profile = new UserProfiles([
-            'user_id' => $user->id,
-            'username' => 'user_' . Str::random(8),
-            'role' => 'courier',
-        ]);
-        $profile->save();
+            $profile = new UserProfiles([
+                'user_id' => $user->id,
+                'username' => 'user_' . Str::random(8),
+                'role' => 'courier',
+            ]);
+            $profile->save();
 
-        return redirect()->route('admin.store-courier')->with('success', 'Kurir berhasil ditambahkan.');
+            return redirect()->route('admin.store-courier')->with('success', 'Kurir berhasil ditambahkan.');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->back()
+                ->withInput()
+                ->withErrors($e->validator)
+                ->with('form_error', 'register'); // <- penting!
+        }
     }
+
 
     // Tambahan: method update kurir dari admin
     public function updateCourier(Request $request, $id)
