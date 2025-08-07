@@ -12,10 +12,16 @@ class CourierController extends Controller
     // Untuk halaman kurir (pickup terakhir)
     public function index()
     {
+        $user = Auth::user();
+
+        // Ambil pickup yang ditugaskan ke kurir yang sedang login
         $pickup = Pickup::with([
             'user.profile',
             'packetDetail.payment'
-        ])->latest()->first();
+        ])
+            ->where('user_id', $user->id) // hanya pickup yang ditugaskan ke kurir ini
+            ->latest()
+            ->first();
 
         if (!$pickup || !$pickup->user) {
             return view('courier.layouts.courier', [
@@ -28,6 +34,7 @@ class CourierController extends Controller
 
         return view('courier.layouts.courier', compact('pickup', 'sender'));
     }
+
 
     // Untuk halaman admin melihat daftar kurir
     public function registeredCouriers()
