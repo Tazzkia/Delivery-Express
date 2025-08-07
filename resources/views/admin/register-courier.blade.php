@@ -79,7 +79,7 @@
         {{-- Modal Edit Content --}}
         <div class="mt-2" x-show="selectedCourier">
           <h2 class="text-xl font-semibold mb-4">Edit Kurir</h2>
-          @if ($errors->any())
+          @if ($errors->any() && session('form_error') === 'register')
   <div class="mb-4 bg-red-100 text-red-700 px-4 py-3 rounded">
     <ul class="list-disc list-inside text-sm">
       @foreach ($errors->all() as $error)
@@ -88,6 +88,7 @@
     </ul>
   </div>
 @endif
+
 
           <form :action="'/admin/courier/update/' + selectedCourier.id" method="POST">
             @csrf
@@ -113,10 +114,11 @@
 
             <div class="flex justify-end gap-2">
               <button type="button"
-        @click="editModalOpen = false; window.location.href = window.location.pathname"
+        @click="openModal = false; window.location.href = window.location.pathname"
         class="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded">
   Batal
 </button>
+
 
               <button type="submit"
                       class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">

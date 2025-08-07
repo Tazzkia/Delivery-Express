@@ -13,6 +13,7 @@ class CourierProfileController extends Controller
 {
     public function store(Request $request)
     {
+
         try {
             $request->validate([
                 'name' => 'required|string|max:255',
