@@ -112,10 +112,11 @@
 
             <div class="flex justify-end gap-2">
               <button type="button"
-                      @click="editModalOpen = false"
-                      class="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded">
-                Batal
-              </button>
+        @click="editModalOpen = false; window.location.href = window.location.pathname"
+        class="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded">
+  Batal
+</button>
+
               <button type="submit"
                       class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
                 Simpan Perubahan
