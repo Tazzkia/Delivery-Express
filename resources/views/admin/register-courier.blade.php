@@ -79,7 +79,7 @@
         {{-- Modal Edit Content --}}
         <div class="mt-2" x-show="selectedCourier">
           <h2 class="text-xl font-semibold mb-4">Edit Kurir</h2>
-          @if ($errors->any() && session('form_error') === 'register')
+          @if ($errors->any() && session('form_error') === 'edit')
   <div class="mb-4 bg-red-100 text-red-700 px-4 py-3 rounded">
     <ul class="list-disc list-inside text-sm">
       @foreach ($errors->all() as $error)
