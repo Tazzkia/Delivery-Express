@@ -72,10 +72,13 @@
          x-cloak
          class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
       <div class="relative w-full max-w-lg bg-white rounded-lg shadow-lg p-6">
-        <button @click="editModalOpen = false"
-                class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl">
-          &times;
-        </button>
+        <button
+  @click="editModalOpen = false; window.location.href = window.location.pathname"
+  class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl"
+>
+  &times;
+</button>
+
 
         {{-- Modal Edit Content --}}
         <div class="mt-2" x-show="selectedCourier">
