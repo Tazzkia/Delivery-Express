@@ -48,23 +48,21 @@ class ShippingController extends Controller
         return view('admin.layouts.shipping', compact('payments', 'couriers'));
     }
 
-    public function updateCourier(Request $request, $id)
+    public function updateCourier(Request $request, $paymentId)
     {
         $request->validate([
             'courier' => 'required|exists:users,id',
         ]);
 
-        $payment = Payment::findOrFail($id);
+        $payment = Payment::findOrFail($paymentId);
+        $pickup = $payment->packetDetail->pickup;
 
-        // Pastikan packetDetail dan pickup tersedia
-        if ($payment->packetDetail && $payment->packetDetail->pickup) {
-            $pickup = $payment->packetDetail->pickup;
-            $pickup->user_id = $request->courier; // update kurir
-            $pickup->save();
-        }
+        $pickup->user_id = $request->courier;
+        $pickup->save();
 
-        return back()->with('success', 'Kurir berhasil diperbarui.');
+        return redirect()->back()->with('success', 'Kurir berhasil diperbarui!');
     }
+
 
     public function create()
     {
@@ -114,4 +112,5 @@ class ShippingController extends Controller
 
         return redirect()->back()->with('success', 'Data berhasil disimpan untuk kurir yang dipilih.');
     }
+
 }
