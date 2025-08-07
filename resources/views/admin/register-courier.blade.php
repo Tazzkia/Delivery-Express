@@ -9,10 +9,16 @@
 <body>
 <div class="flex min-h-screen bg-gray-200 font-sans"
      x-data="{
-         openModal: {{ $errors->any() ? 'true' : 'false' }},
-         editModalOpen: false,
-         selectedCourier: null
-     }"
+    openModal: {{ session('form_error') === 'register' ? 'true' : 'false' }},
+    editModalOpen: {{ session('form_error') === 'edit' ? 'true' : 'false' }},
+    selectedCourier: {{ session('form_error') === 'edit' ? json_encode([
+        'id' => old('id'),
+        'name' => old('name'),
+        'email' => old('email'),
+        'phone' => old('phone'),
+    ]) : 'null' }}
+}"
+
      @keydown.escape.window="openModal = false">
 
   {{-- Sidebar --}}

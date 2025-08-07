@@ -45,6 +45,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/courier/{id}/edit', [CourierController::class, 'editCourier'])->name('admin.courier.edit');
     Route::delete('/admin/courier/{id}', [CourierController::class, 'deleteCourier'])->name('admin.courier.delete');
     Route::put('/admin/courier/update/{id}', [CourierController::class, 'updateCourier'])->name('admin.updateCourier');
+    Route::put('/admin/courier/update/{id}', [CourierProfileController::class, 'updateCourierWithErrorHandling'])->name('admin.courier.update');
+
 });
 
 /*

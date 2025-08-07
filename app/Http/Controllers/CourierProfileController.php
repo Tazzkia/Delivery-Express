@@ -16,7 +16,7 @@ class CourierProfileController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
-            'phone' => 'required|string|max:20',
+            'phone' => 'required',
             'password' => 'required|string|min:6|confirmed',
         ]);
 
@@ -36,9 +36,45 @@ class CourierProfileController extends Controller
         ]);
         $profile->save();
 
-        return redirect()->route('admin.store-courier')->with('success');
+        return redirect()->route('admin.store-courier')->with('success', 'Kurir berhasil ditambahkan.');
     }
 
+    // Tambahan: method update kurir dari admin
+    public function updateCourier(Request $request, $id)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,' . $id,
+            'phone' => 'required|string|max:20',
+        ]);
+
+        $courier = User::findOrFail($id);
+
+        $courier->name = $request->name;
+        $courier->email = $request->email;
+        $courier->phone = $request->phone;
+        $courier->save();
+
+        return redirect()->back()->with('success', 'Data kurir berhasil diperbarui.');
+    }
+
+    // Jika validasi gagal, maka akan otomatis redirect ke sini
+    public function updateCourierWithErrorHandling(Request $request, $id)
+    {
+        try {
+            return $this->updateCourier($request, $id);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->back()
+                ->withInput([
+                    'id' => $id,
+                    'name' => $request->name,
+                    'email' => $request->email,
+                    'phone' => $request->phone,
+                ])
+                ->withErrors($e->validator)
+                ->with('form_error', 'edit');
+        }
+    }
 
     public function edit()
     {
