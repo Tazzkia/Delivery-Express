@@ -67,19 +67,18 @@
   ({{ $payment->packetDetail->pickup->recipient_address ?? '-' }})
 </td>
 <td class="border px-3 py-2">
-  <form method="POST" action="{{ route('admin.updateCourier', $payment->id) }}">
-  @csrf
-  @method('PUT') <!-- Ini wajib agar route PUT bisa dipanggil -->
-  <select name="courier" class="form-select">
-      @foreach ($couriers as $courier)
-          <option value="{{ $courier->user->id }}"
-              @if ($payment->packetDetail->pickup->user_id === $courier->user->id) selected @endif>
-              {{ $courier->user->name }}
-          </option>
-      @endforeach
-  </select>
-  <button type="submit" class="btn btn-primary">Update Kurir</button>
+  <form method="GET" action="{{ route('shipping.filter') }}">
+    <label for="kurir">Pilih Kurir:</label>
+    <select name="kurir" id="kurir" onchange="this.form.submit()">
+        <option value="">-- Semua Kurir --</option>
+        @foreach ($kurirs as $kurir)
+            <option value="{{ $kurir->id }}" {{ request('kurir') == $kurir->id ? 'selected' : '' }}>
+                {{ $kurir->name }}
+            </option>
+        @endforeach
+    </select>
 </form>
+
 
 </td>
 
