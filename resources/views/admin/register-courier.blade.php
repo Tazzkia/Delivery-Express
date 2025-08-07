@@ -72,6 +72,16 @@
         {{-- Modal Edit Content --}}
         <div class="mt-2" x-show="selectedCourier">
           <h2 class="text-xl font-semibold mb-4">Edit Kurir</h2>
+          @if ($errors->any())
+  <div class="mb-4 bg-red-100 text-red-700 px-4 py-3 rounded">
+    <ul class="list-disc list-inside text-sm">
+      @foreach ($errors->all() as $error)
+        <li>{{ $error }}</li>
+      @endforeach
+    </ul>
+  </div>
+@endif
+
           <form :action="'/admin/courier/update/' + selectedCourier.id" method="POST">
             @csrf
             @method('PUT')
@@ -114,7 +124,7 @@
     <table class="min-w-full bg-white rounded shadow mt-4">
       <thead class="bg-gray-100 text-left">
         <tr>
-          <th class="py-2 px-4">#</th>
+          <th class="py-2 px-4">No.</th>
           <th class="py-2 px-4">Nama Kurir</th>
           <th class="py-2 px-4">Email</th>
           <th class="py-2 px-4">Telepon</th>
